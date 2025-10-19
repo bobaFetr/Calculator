@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Numeral Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .section {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 200px;
+      padding: 5px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Numeral Converter</h2>
+
+  <!-- Decimal Section -->
+  <div class="section">
+    <label>Decimal Number:</label>
+    <input type="text" id="decimalInput" value="105">
+
+    <label>To Binary:</label>
+    <input type="text" id="decimalToBinary" readonly>
+    <button onclick="convertDecimalToBinary()">Convert</button>
+
+    <label>To Hex:</label>
+    <input type="text" id="decimalToHex" readonly>
+    <button onclick="convertDecimalToHex()">Convert</button>
+  </div>
+
+  <!-- Binary Section -->
+  <div class="section">
+    <label>Binary Number:</label>
+    <input type="text" id="binaryInput">
+
+    <label>To Decimal:</label>
+    <input type="text" id="binaryToDecimal" readonly>
+    <button onclick="convertBinaryToDecimal()">Convert</button>
+
+    <label>To Hex:</label>
+    <input type="text" id="binaryToHex" readonly>
+    <button onclick="convertBinaryToHex()">Convert</button>
+  </div>
+
+  <!-- Hex Section -->
+  <div class="section">
+    <label>Hex Number:</label>
+    <input type="text" id="hexInput">
+
+    <label>To Decimal:</label>
+    <input type="text" id="hexToDecimal" readonly>
+    <button onclick="convertHexToDecimal()">Convert</button>
+
+    <label>To Binary:</label>
+    <input type="text" id="hexToBinary" readonly>
+    <button onclick="convertHexToBinary()">Convert</button>
+  </div>
+
+  <script>
+    function showError() {
+      alert("Invalid input. Please check your number format.");
+    }
+
+    // Decimal conversions
+    function convertDecimalToBinary() {
+      const dec = parseInt(document.getElementById("decimalInput").value, 10);
+      if (isNaN(dec)) return showError();
+      document.getElementById("decimalToBinary").value = dec.toString(2);
+    }
+
+    function convertDecimalToHex() {
+      const dec = parseInt(document.getElementById("decimalInput").value, 10);
+      if (isNaN(dec)) return showError();
+      document.getElementById("decimalToHex").value = dec.toString(16).toUpperCase();
+    }
+
+    // Binary conversions
+    function convertBinaryToDecimal() {
+      const bin = document.getElementById("binaryInput").value;
+      if (!/^[01]+$/.test(bin)) return showError();
+      document.getElementById("binaryToDecimal").value = parseInt(bin, 2);
+    }
+
+    function convertBinaryToHex() {
+      const bin = document.getElementById("binaryInput").value;
+      if (!/^[01]+$/.test(bin)) return showError();
+      const dec = parseInt(bin, 2);
+      document.getElementById("binaryToHex").value = dec.toString(16).toUpperCase();
+    }
+
+    // Hex conversions
+    function convertHexToDecimal() {
+      const hex = document.getElementById("hexInput").value.toUpperCase();
+      if (!/^[0-9A-F]+$/.test(hex)) return showError();
+      document.getElementById("hexToDecimal").value = parseInt(hex, 16);
+    }
+
+    function convertHexToBinary() {
+      const hex = document.getElementById("hexInput").value.toUpperCase();
+      if (!/^[0-9A-F]+$/.test(hex)) return showError();
+      const dec = parseInt(hex, 16);
+      document.getElementById("hexToBinary").value = dec.toString(2);
+    }
+  </script>
+</body>
+</html>
